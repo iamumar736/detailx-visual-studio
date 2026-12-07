@@ -27,7 +27,7 @@ function quote(){
  $$("#quoteForm input[type=checkbox]:checked").forEach(c=>{total+=+c.value;lines.push(`${c.dataset.label}: +€${c.value}`)});
  $("#quoteTotal").textContent="€"+total; $("#quoteBreakdown").textContent=lines.join("\n"); return {total,lines};
 }
-$("#quoteForm select,#quoteForm input").forEach(e=>e.addEventListener("change",quote));
+$$("#quoteForm select,#quoteForm input").forEach(e=>e.addEventListener("change",quote));
 $("#sendQuote")?.addEventListener("click",()=>{
  const q=quote(),msg=`Ciao DetailX, vorrei confermare questa stima indicativa:\n\n${q.lines.join("\n")}\n\nTotale stimato: €${q.total}\n\nVorrei verificare la disponibilità.`;
  window.open("https://wa.me/393898563081?text="+encodeURIComponent(msg),"_blank");
